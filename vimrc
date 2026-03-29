@@ -168,6 +168,14 @@ vno <up> <Nop>
 :xnoremap <C-E> 10<C-E>
 :xnoremap <C-Y> 10<C-Y>
 
+" change tabs
+" [5;5~  ===  <C-PageUp>
+" [6;5~  ===  <C-PageDown>
+nnoremap <Esc>[5;5~ gT
+inoremap <Esc>[5;5~ <C-\><C-N>gTi
+nnoremap <Esc>[6;5~ gt
+inoremap <Esc>[6;5~ <C-\><C-N>gti
+
 " keep 5 lines before and after cursor
 set scrolloff=5
 
