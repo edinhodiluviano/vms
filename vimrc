@@ -221,68 +221,75 @@ nnoremap <C-H> <C-W><C-H>
 """"""""""""""""
 """ vim-plug """
 """"""""""""""""
-call plug#begin()
-    " The default plugin directory will be as follows:
-    "   - Vim (Linux/macOS): '~/.vim/plugged'
-    "   - Vim (Windows): '~/vimfiles/plugged'
-    "   - Neovim (Linux/macOS/Windows): stdpath('data') . '/plugged'
-    " You can specify a custom plugin directory by passing it as the argument
-    "   - e.g. `call plug#begin('~/.vim/plugged')`
-    "   - Avoid using standard Vim directory names like 'plugin'
+" Check if vim-plug is actually installed on this machine
+let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
+if !empty(glob(data_dir . '/autoload/plug.vim'))
 
-    " Make sure you use single quotes
+    call plug#begin()
+        " The default plugin directory will be as follows:
+        "   - Vim (Linux/macOS): '~/.vim/plugged'
+        "   - Vim (Windows): '~/vimfiles/plugged'
+        "   - Neovim (Linux/macOS/Windows): stdpath('data') . '/plugged'
+        " You can specify a custom plugin directory by passing it as the argument
+        "   - e.g. `call plug#begin('~/.vim/plugged')`
+        "   - Avoid using standard Vim directory names like 'plugin'
 
-    " Shorthand notation; fetches https://github.com/junegunn/vim-easy-align
-    " Plug 'junegunn/vim-easy-align'
+        " Make sure you use single quotes
 
-    " Any valid git URL is allowed
-    " Plug 'https://github.com/junegunn/vim-github-dashboard.git'
+        " Shorthand notation; fetches https://github.com/junegunn/vim-easy-align
+        " Plug 'junegunn/vim-easy-align'
 
-    " Multiple Plug commands can be written in a single line using | separators
-    " Plug 'SirVer/ultisnips' | Plug 'honza/vim-snippets'
+        " Any valid git URL is allowed
+        " Plug 'https://github.com/junegunn/vim-github-dashboard.git'
 
-    " On-demand loading
-    " Plug 'preservim/nerdtree', { 'on': 'NERDTreeToggle' }
-    " Plug 'tpope/vim-fireplace', { 'for': 'clojure' }
+        " Multiple Plug commands can be written in a single line using | separators
+        " Plug 'SirVer/ultisnips' | Plug 'honza/vim-snippets'
 
-    " Using a non-default branch
-    " Plug 'rdnetto/YCM-Generator', { 'branch': 'stable' }
+        " On-demand loading
+        " Plug 'preservim/nerdtree', { 'on': 'NERDTreeToggle' }
+        " Plug 'tpope/vim-fireplace', { 'for': 'clojure' }
 
-    " Using a tagged release; wildcard allowed (requires git 1.9.2 or above)
-    " Plug 'fatih/vim-go', { 'tag': '*' }
+        " Using a non-default branch
+        " Plug 'rdnetto/YCM-Generator', { 'branch': 'stable' }
 
-    " Plugin options
-    " Plug 'nsf/gocode', { 'tag': 'v.20150303', 'rtp': 'vim' }
+        " Using a tagged release; wildcard allowed (requires git 1.9.2 or above)
+        " Plug 'fatih/vim-go', { 'tag': '*' }
 
-    " Plugin outside ~/.vim/plugged with post-update hook
-    " Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
+        " Plugin options
+        " Plug 'nsf/gocode', { 'tag': 'v.20150303', 'rtp': 'vim' }
 
-    " Unmanaged plugin (manually installed and updated)
-    " Plug '~/my-prototype-plugin'
+        " Plugin outside ~/.vim/plugged with post-update hook
+        " Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
 
-    " vim language server client plugin
-    " https://github.com/prabirshrestha/vim-lsp
-    Plug 'prabirshrestha/vim-lsp'
+        " Unmanaged plugin (manually installed and updated)
+        " Plug '~/my-prototype-plugin'
 
-    " vim language server install
-    " copied from https://github.com/prabirshrestha/vim-lsp
-    " https://github.com/mattn/vim-lsp-settings
-    Plug 'mattn/vim-lsp-settings'
+        " vim language server client plugin
+        " https://github.com/prabirshrestha/vim-lsp
+        Plug 'prabirshrestha/vim-lsp'
 
-    " autocomplete
-    " https://github.com/prabirshrestha/asyncomplete.vim
-    Plug 'prabirshrestha/asyncomplete.vim'
-    Plug 'prabirshrestha/asyncomplete-lsp.vim'
+        " vim language server install
+        " copied from https://github.com/prabirshrestha/vim-lsp
+        " https://github.com/mattn/vim-lsp-settings
+        Plug 'mattn/vim-lsp-settings'
+
+        " autocomplete
+        " https://github.com/prabirshrestha/asyncomplete.vim
+        Plug 'prabirshrestha/asyncomplete.vim'
+        Plug 'prabirshrestha/asyncomplete-lsp.vim'
+
+        " Initialize plugin system
+        " - Automatically executes `filetype plugin indent on` and `syntax enable`.
+    call plug#end()
+    " You can revert the settings after the call like so:
+    "   filetype indent off   " Disable file-type-specific indentation
+    "   syntax off            " Disable syntax highlighting
+
     inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
     inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
     inoremap <expr> <cr>    pumvisible() ? asyncomplete#close_popup() : "\<cr>"
 
-    " Initialize plugin system
-    " - Automatically executes `filetype plugin indent on` and `syntax enable`.
-call plug#end()
-" You can revert the settings after the call like so:
-"   filetype indent off   " Disable file-type-specific indentation
-"   syntax off            " Disable syntax highlighting
+endif
 
 """ vim-plug ends """
 """""""""""""""""""""
