@@ -35,13 +35,14 @@ LogLevel INFO
 LoginGraceTime 20
 PermitRootLogin no
 StrictModes yes
-MaxAuthTries 6
+MaxAuthTries 3
 MaxSessions 10
 
 PubkeyAuthentication yes
+AuthenticationMethods publickey
 
 # Expect .ssh/authorized_keys2 to be disregarded by default in future.
-#AuthorizedKeysFile	.ssh/authorized_keys .ssh/authorized_keys2
+AuthorizedKeysFile .ssh/authorized_keys
 
 #AuthorizedPrincipalsFile none
 
@@ -58,7 +59,7 @@ IgnoreRhosts yes
 
 # To disable tunneled clear text passwords, change to no here!
 PasswordAuthentication no
-#PermitEmptyPasswords no
+PermitEmptyPasswords no
 
 # Change to yes to enable challenge-response passwords (beware issues with
 # some PAM modules and threads)
@@ -66,13 +67,13 @@ ChallengeResponseAuthentication no
 KbdInteractiveAuthentication no
 
 # Kerberos options
-KerberosAuthentication no
+#KerberosAuthentication no
 #KerberosOrLocalPasswd yes
 #KerberosTicketCleanup yes
 #KerberosGetAFSToken no
 
 # GSSAPI options
-GSSAPIAuthentication no
+#GSSAPIAuthentication no
 #GSSAPICleanupCredentials yes
 #GSSAPIStrictAcceptorCheck yes
 #GSSAPIKeyExchange no
@@ -104,7 +105,8 @@ TCPKeepAlive yes
 #ClientAliveCountMax 3
 #UseDNS no
 #PidFile /var/run/sshd.pid
-MaxStartups 2
+MaxStartups 5:10:15
+PerSourceMaxStartups 2
 #PermitTunnel no
 #ChrootDirectory none
 #VersionAddendum none
@@ -129,5 +131,5 @@ ClientAliveInterval 120
 AllowUsers edinho
 
 KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
-Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
 MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
