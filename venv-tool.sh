@@ -48,4 +48,9 @@ fi
         echo "Adding .env to activate"
         echo "$INST" >> activate
     fi
+
+    # change the activate PS1 naming (from "((venv.) )" to "(venv.)"
+    substitutee="\"(\"'([.]venv) '\") "
+    substituted="\"(.venv) "
+    sed -i "s|${substitutee}|${substituted}|" activate
 fi
