@@ -62,7 +62,7 @@ set softtabstop=4
 set shiftwidth=4
 set expandtab
 
-au BufNewFile,BufRead *.js,*.html,*.css,*.sql,*.sml
+au BufNewFile,BufRead *.js,*.html,*.css,*.sml
     \ set tabstop=2 |
     \ set softtabstop=2 |
     \ set shiftwidth=2
@@ -70,11 +70,14 @@ au BufNewFile,BufRead *.js,*.html,*.css,*.sql,*.sml
 au BufNewFile,BufRead Makefile
     \ set expandtab!
 
-au BufNewFile,BufRead *.py,*.c,*.cpp,*.h,*.hpp
+au BufNewFile,BufRead *.py,*.c,*.cpp,*.h,*.hpp,*.sql
     \ set tabstop=4 |
     \ set softtabstop=4 |
     \ set shiftwidth=4 |
     \ set expandtab
+
+au BufNewFile,BufRead *.yaml,*.yml
+    \ set nowrap
 
 set autoindent
 set fileformat=unix
@@ -92,6 +95,9 @@ set wildignore+=**/.venv/**
 """""""""""""""
 """ display """
 """""""""""""""
+" syntax highlight
+syntax off
+
 " display line numbers
 set nu
 set rnu
@@ -103,9 +109,12 @@ augroup my_colorschemes
         \ highlight CursorLine cterm=None ctermbg=17
         \ | highlight ColorColumn ctermbg=52
         \ | highlight BadWhitespace ctermbg=124
+        \ | highlight Normal ctermbg=NONE guibg=NONE
+        " show cursor line
+        " show red column at 79 char
+        " show extra spaces in the end of a line
+        " inherit the background color from the terminal
 
-    " Flagging Unnecessary Whitespace
-    " highlight BadWhitespace ctermbg=124
     autocmd InsertEnter,InsertLeave,WinEnter,BufRead
         \ *.py,*.pyw,*.c,*.cpp,*.h,*.hpp,*.html,*.sql,*.yml,*.yaml,*.toml
         \ match BadWhitespace /\s\+$/
@@ -115,11 +124,11 @@ colorscheme wildcharm
 
 " how cursor line
 set cursorline
-" highlight CursorLine cterm=None ctermbg=17
+" requires: highlight CursorLine cterm=None ctermbg=17
 
 " show mark on column 79 (pep-8)
 set colorcolumn=79
-" highlight ColorColumn ctermbg=52
+" requires: highlight ColorColumn ctermbg=52
 
 " set folding
 set foldmethod=indent
@@ -129,9 +138,6 @@ set foldignore=
 " changing cursor with mode
 let &t_SI = "\<esc>[5 q"  " blinking I-beam in insert mode
 let &t_EI = "\<esc>[ q"  " default cursor (usually blinking block) otherwise
-
-" syntax highlight
-syntax on
 
 " file explorer shows tree
 let g:netrw_liststyle = 3
@@ -393,6 +399,3 @@ augroup MarkdownSyntaxCustomization
     autocmd Syntax markdown syntax match markdownIgnore '\w_\w'
     autocmd Syntax markdown syntax match markdownIgnore '  $'
 augroup END
-
-
-:syntax off
