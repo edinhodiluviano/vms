@@ -14,9 +14,13 @@ ln -s $SCRIPT_DIR/vimrc $HOME/.vimrc
 ln -s $SCRIPT_DIR/pythonrc $HOME/.pythonrc
 
 
-echo "Linking ctags"
-mkdir $XDG_CONFIG_HOME/ctags
-ln -s $SCRIPT_DIR/ctags $XDG_CONFIG_HOME/ctags/config.ctags
+if [ -n "${XDG_CONFIG_HOME:-}" ]; then
+    echo "Linking ctags"
+    mkdir -p "$XDG_CONFIG_HOME/ctags"
+    ln -s "$SCRIPT_DIR/ctags" "$XDG_CONFIG_HOME/ctags/config.ctags"
+else
+    echo "XDG_CONFIG_HOME not set, skipping ctags"
+fi
 
 
 echo "Linking venv-tool and pycache-remover"
