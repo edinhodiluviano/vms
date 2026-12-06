@@ -1,0 +1,9 @@
+activate
+*.swp
+tags
+__pycache__/
+
+
+CLAUDE.local.md
+AGENTS.local.md
+.claude/settings.local.json
